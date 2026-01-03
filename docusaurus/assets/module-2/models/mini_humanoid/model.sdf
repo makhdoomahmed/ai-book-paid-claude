@@ -1,0 +1,140 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="mini_humanoid">
+    <static>false</static>
+    <link name="base_link">
+      <pose>0 0 0.5 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>0.5 0.5 1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.5 0.5 1</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.0 0.0 1.0 1</ambient>
+          <diffuse>0.0 0.0 1.0 1</diffuse>
+          <specular>0.0 0.0 1.0 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- IMU Sensor -->
+    <link name="imu_link">
+      <pose>0 0 0.1 0 0 0</pose>
+      <inertial>
+        <mass>0.1</mass>
+      </inertial>
+      <sensor name="imu_sensor" type="imu">
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <plugin filename="libgazebo_ros_imu_sensor.so" name="gazebo_ros_imu_sensor">
+          <ros>
+            <namespace>/demo</namespace>
+            <remapping>~/out:=imu</remapping>
+          </ros>
+        </plugin>
+      </sensor>
+    </link>
+
+    <!-- LiDAR Sensor -->
+    <link name="lidar_link">
+        <pose>0 0 0.6 0 0 0</pose>
+        <inertial>
+            <mass>0.1</mass>
+        </inertial>
+        <collision name="collision">
+            <geometry>
+                <cylinder>
+                    <radius>0.05</radius>
+                    <length>0.04</length>
+                </cylinder>
+            </geometry>
+        </collision>
+        <visual name="visual">
+            <geometry>
+                <cylinder>
+                    <radius>0.05</radius>
+                    <length>0.04</length>
+                </cylinder>
+            </geometry>
+        </visual>
+        <sensor name="lidar" type="gpu_lidar">
+            <topic>/scan</topic>
+            <update_rate>10</update_rate>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>360</samples>
+                        <resolution>1.0</resolution>
+                        <min_angle>-3.14</min_angle>
+                        <max_angle>3.14</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.2</min>
+                    <max>12.0</max>
+                </range>
+            </ray>
+            <plugin filename="libgazebo_ros_ray_sensor.so" name="gazebo_ros_ray_sensor">
+                <ros>
+                    <namespace>/demo</namespace>
+                    <remapping>~/out:=scan</remapping>
+                </ros>
+                <output_type>sensor_msgs/LaserScan</output_type>
+            </plugin>
+        </sensor>
+    </link>
+
+    <!-- Depth Camera Sensor -->
+    <link name="camera_link">
+        <pose>0.25 0 0.5 0 0 0</pose>
+        <inertial>
+            <mass>0.1</mass>
+        </inertial>
+        <collision name="collision">
+            <geometry>
+                <box>
+                    <size>0.05 0.05 0.05</size>
+                </box>
+            </geometry>
+        </collision>
+        <visual name="visual">
+            <geometry>
+                <box>
+                    <size>0.05 0.05 0.05</size>
+                </box>
+            </geometry>
+        </visual>
+        <sensor name="depth_camera" type="depth_camera">
+            <topic>/camera/depth/image_raw</topic>
+            <update_rate>15</update_rate>
+            <camera>
+                <horizontal_fov>1.047</horizontal_fov>
+                <image>
+                    <width>640</width>
+                    <height>480</height>
+                </image>
+                <clip>
+                    <near>0.1</near>
+                    <far>10</far>
+                </clip>
+            </camera>
+            <plugin filename="libgazebo_ros_depth_camera.so" name="gazebo_ros_depth_camera">
+                <ros>
+                    <namespace>/demo</namespace>
+                    <remapping>~/out/image_raw:=camera/depth/image_raw</remapping>
+                    <remapping>~/out/camera_info:=camera/depth/camera_info</remapping>
+                </ros>
+            </plugin>
+        </sensor>
+    </link>
+
+  </model>
+</sdf>
