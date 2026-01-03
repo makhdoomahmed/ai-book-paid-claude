@@ -1,0 +1,42 @@
+{
+  "link.title.Docs": {
+    "message": "دستاویزات",
+    "description": "The title of the footer links column titled Docs in the footer"
+  },
+  "link.item.label.Tutorial": {
+    "message": "ٹیوٹوریل",
+    "description": "Footer link label Tutorial"
+  },
+  "link.title.Community": {
+    "message": "کمیونٹی",
+    "description": "The title of the footer links column titled Community in the footer"
+  },
+  "link.item.label.Stack Overflow": {
+    "message": "Stack Overflow",
+    "description": "Footer link label Stack Overflow"
+  },
+  "link.item.label.Discord": {
+    "message": "Discord",
+    "description": "Footer link label Discord"
+  },
+  "link.item.label.X": {
+    "message": "X",
+    "description": "Footer link label X"
+  },
+  "link.title.More": {
+    "message": "مزید",
+    "description": "The title of the footer links column titled More in the footer"
+  },
+  "link.item.label.Blog": {
+    "message": "بلاگ",
+    "description": "Footer link label Blog"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Footer link label GitHub"
+  },
+  "copyright": {
+    "message": "کاپی رائٹ © 2026 ROS 2 بنیادی (ماڈیول 1)۔ Docusaurus سے بنایا گیا۔",
+    "description": "The copyright notice in the footer"
+  }
+}

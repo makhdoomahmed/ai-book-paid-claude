@@ -1,0 +1,46 @@
+{
+  "navbar.mobileLanguageDropdown.label": {
+    "message": "زبانیں",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "homepage.tagline": {
+    "message": "رباتکس کی تعلیم کے لیے ROS 2 Humble کا جامع راہنما",
+    "description": "The tagline of the homepage"
+  },
+  "sidebar.toggleButton.title": {
+    "message": "نیویگیشن میں رکاوٹ ڈالیں",
+    "description": "The ARIA label and title attribute for the sidebar toggle button"
+  },
+  "docs.sidebar.expandButtonTitle": {
+    "message": "سائڈ بار میں توسیع کریں",
+    "description": "The ARIA label and title attribute for the sidebar expand button"
+  },
+  "docs.sidebar.collapseButtonTitle": {
+    "message": "سائڈ بار کو سمیٹیں",
+    "description": "The ARIA label and title attribute for the sidebar collapse button"
+  },
+  "docs.paginator.next": {
+    "message": "آگے",
+    "description": "The label used to navigate to the next doc"
+  },
+  "docs.paginator.previous": {
+    "message": "پچھلا",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "docSidebarItem.expandAllItem": {
+    "message": "تمام میں توسیع کریں",
+    "description": "The label used to expand all items in the sidebar"
+  },
+  "docSidebarItem.collapseAllItems": {
+    "message": "تمام اشیاء کو سمیٹیں",
+    "description": "The label used to collapse all items in the sidebar"
+  },
+  "unlistedContent.title": {
+    "message": "غیر درج صفحہ",
+    "description": "The title of the unlisted content page"
+  },
+  "unlistedContent.message": {
+    "message": "یہ صفحہ سائڈ بار میں درج نہیں ہے۔",
+    "description": "The message of the unlisted content page"
+  }
+}

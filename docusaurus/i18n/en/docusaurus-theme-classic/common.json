@@ -1,0 +1,46 @@
+{
+  "navbar.mobileLanguageDropdown.label": {
+    "message": "Languages",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "homepage.tagline": {
+    "message": "A comprehensive guide to ROS 2 Humble for robotics education",
+    "description": "The tagline of the homepage"
+  },
+  "sidebar.toggleButton.title": {
+    "message": "Toggle navigation",
+    "description": "The ARIA label and title attribute for the sidebar toggle button"
+  },
+  "docs.sidebar.expandButtonTitle": {
+    "message": "Expand sidebar",
+    "description": "The ARIA label and title attribute for the sidebar expand button"
+  },
+  "docs.sidebar.collapseButtonTitle": {
+    "message": "Collapse sidebar",
+    "description": "The ARIA label and title attribute for the sidebar collapse button"
+  },
+  "docs.paginator.next": {
+    "message": "Next",
+    "description": "The label used to navigate to the next doc"
+  },
+  "docs.paginator.previous": {
+    "message": "Previous",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "docSidebarItem.expandAllItem": {
+    "message": "Expand all",
+    "description": "The label used to expand all items in the sidebar"
+  },
+  "docSidebarItem.collapseAllItems": {
+    "message": "Collapse all",
+    "description": "The label used to collapse all items in the sidebar"
+  },
+  "unlistedContent.title": {
+    "message": "Unlisted page",
+    "description": "The title of the unlisted content page"
+  },
+  "unlistedContent.message": {
+    "message": "This page is not listed in the sidebar.",
+    "description": "The message of the unlisted content page"
+  }
+}
