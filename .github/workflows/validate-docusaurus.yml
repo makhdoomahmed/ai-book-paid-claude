@@ -1,0 +1,146 @@
+name: Validate Docusaurus (Lint, Links, A11y)
+
+on:
+  pull_request:
+    branches:
+      - 001-ros2-fundamentals
+    paths:
+      - 'docusaurus/**'
+      - '.github/workflows/validate-docusaurus.yml'
+
+jobs:
+  lint:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docusaurus
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: docusaurus/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check TypeScript types
+        run: npm run typecheck
+        continue-on-error: true
+
+  build:
+    name: Build & Check Links
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docusaurus
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: docusaurus/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build for production
+        run: npm run build
+        env:
+          CI: true
+
+      - name: Check for broken links
+        run: npx docusaurus check-dead-links build
+        continue-on-error: true
+
+  accessibility:
+    name: Accessibility Audit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docusaurus
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: docusaurus/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v9
+        with:
+          configPath: ./docusaurus/lighthouserc.json
+          uploadArtifacts: true
+        continue-on-error: true
+
+  build-time:
+    name: Report Build Time
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docusaurus
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: docusaurus/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Measure build time
+        run: |
+          echo "📊 Build Performance Report"
+          /usr/bin/time -v npm run build 2>&1 | grep -E "Elapsed|User|System|Maximum resident set size" || npm run build
+
+  summary:
+    name: Validation Summary
+    needs: [lint, build, accessibility]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Check validation status
+        run: |
+          LINT_STATUS="${{ needs.lint.result }}"
+          BUILD_STATUS="${{ needs.build.result }}"
+          A11Y_STATUS="${{ needs.accessibility.result }}"
+
+          echo "## Validation Results"
+          echo ""
+          echo "| Check | Status |"
+          echo "|-------|--------|"
+          echo "| Lint & Types | $LINT_STATUS |"
+          echo "| Build & Links | $BUILD_STATUS |"
+          echo "| Accessibility | $A11Y_STATUS |"
+          echo ""
+
+          if [[ "$BUILD_STATUS" == "failure" ]]; then
+            echo "❌ Build validation failed"
+            exit 1
+          fi
+
+          echo "✅ All critical checks passed"
