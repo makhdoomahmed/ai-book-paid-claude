@@ -1,26 +1,124 @@
 ---
 id: chapter4-service-definition
 title: "Service Definition"
-sidebar_position: 1
+sidebar_position: 2
+description: "Learn to define custom ROS 2 service types using .srv files"
+keywords: ["service definition", ".srv files", "request", "response", "message types"]
 ---
 
 # Service Definition
 
-This section is under development and will contain comprehensive documentation for the ROS 2 learning module.
+Services are defined in `.srv` files that describe the **request** and **response** message structure.
 
-## Content Overview
+## .srv File Format
 
-This page will cover:
-- Core concepts and fundamentals
-- Practical examples and use cases
-- Code snippets and implementations
-- Best practices and troubleshooting
-- Links to related resources
+A `.srv` file contains two sections separated by `---`:
 
-## Coming Soon
+```
+# my_package/srv/ComputePath.srv
+geometry_msgs/PoseStamped start_pose
+geometry_msgs/PoseStamped goal_pose
+float32 max_distance
+---
+Path path
+bool success
+string message
+```
 
-The full content will be available in the next update. Check back soon!
+**Structure**:
+- **Before `---`**: Request fields (what client sends)
+- **After `---`**: Response fields (what server returns)
+
+## Message Types
+
+You can use any ROS 2 message type:
+
+```
+# Primitive types
+bool flag
+int32 count
+float64 value
+string name
+
+# Composite types
+geometry_msgs/Pose position
+sensor_msgs/Image camera_data
+
+# Arrays
+geometry_msgs/Point[] points
+int32[] values
+```
+
+## Common Service Patterns
+
+### Simple Query
+```
+# GetValue.srv
+---
+float32 value
+```
+
+### Configuration
+```
+# SetParameter.srv
+string parameter_name
+float32 value
+---
+bool success
+```
+
+### Computation
+```
+# AddTwoInts.srv
+int64 a
+int64 b
+---
+int64 sum
+```
+
+### Complex Pattern
+```
+# PlanMotion.srv
+geometry_msgs/PoseStamped start
+geometry_msgs/PoseStamped goal
+---
+trajectory_msgs/JointTrajectory trajectory
+bool success
+string error_message
+```
+
+## Building Service Types
+
+In `CMakeLists.txt`:
+
+```cmake
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "srv/MyService.srv"
+  DEPENDENCIES geometry_msgs
+)
+```
+
+In `package.xml`:
+
+```xml
+<depend>rosidl_default_generators</depend>
+<depend>geometry_msgs</depend>
+```
+
+## Accessing in Python
+
+```python
+from my_package.srv import MyService
+
+request = MyService.Request()
+request.field1 = value1
+
+response = MyService.Response()
+response.result = value2
+```
 
 ---
 
-**Note**: All documentation is being actively developed. If you have questions or suggestions, please reach out to the development team.
+## Next Section
+
+→ [Client-Server Implementation](./client-server.md)
