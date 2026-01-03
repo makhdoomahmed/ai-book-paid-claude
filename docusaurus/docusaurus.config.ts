@@ -17,7 +17,7 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://github.com',
+  url: 'https://ai-book-paid-claude.pages.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/ai-book-paid-claude/',
@@ -28,6 +28,87 @@ const config: Config = {
   projectName: 'ai-book-paid-claude', // Usually your repo name.
 
   onBrokenLinks: 'warn', // Warn during development, will be enforced in CI
+
+  // SEO Meta Tags (global head tags)
+  headTags: [
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'description',
+        content: 'A comprehensive guide to ROS 2 Humble for robotics education. Learn ROS 2 fundamentals, architecture, publisher-subscriber patterns, services, actions, and advanced topics.',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'keywords',
+        content: 'ROS 2, Humble, robotics, education, middleware, DDS, Ubuntu, Linux, Python, tutorial, guide',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'author',
+        content: 'AI Learning Platform',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        property: 'og:type',
+        content: 'website',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        property: 'og:title',
+        content: 'Module 1: ROS 2 Fundamentals',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        property: 'og:description',
+        content: 'A comprehensive guide to ROS 2 Humble for robotics education',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        property: 'og:image',
+        content: 'https://ai-book-paid-claude.pages.github.io/ai-book-paid-claude/img/docusaurus-social-card.jpg',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        property: 'og:url',
+        content: 'https://ai-book-paid-claude.pages.github.io/ai-book-paid-claude/',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'twitter:card',
+        content: 'summary_large_image',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'twitter:title',
+        content: 'Module 1: ROS 2 Fundamentals',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'twitter:description',
+        content: 'A comprehensive guide to ROS 2 Humble for robotics education',
+      },
+    },
+  ],
 
   // Internationalization configuration
   i18n: {
@@ -60,6 +141,16 @@ const config: Config = {
           // Enable math rendering with KaTeX
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
+          // Versioning configuration
+          versions: {
+            current: {
+              label: 'Development (v0.1)',
+              path: 'next',
+              badge: true,
+            },
+          },
+          // SEO for docs
+          lastVersion: undefined, // Use default versioning
         },
         blog: {
           showReadingTime: true,
@@ -97,6 +188,14 @@ const config: Config = {
     image: 'img/docusaurus-social-card.jpg',
     colorMode: {
       respectPrefersColorScheme: true,
+    },
+    // Announcement bar
+    announcementBar: {
+      id: 'v0-1-release',
+      content: 'ROS 2 Fundamentals Module 1 v0.1 - Early Access Release',
+      backgroundColor: '#0066cc',
+      textColor: '#ffffff',
+      isCloseable: true,
     },
     // Search configuration
     docs: {
