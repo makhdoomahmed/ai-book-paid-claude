@@ -3,7 +3,20 @@
     "allow": [
       "Bash(git fetch:*)",
       "Bash(powershell -NoProfile -ExecutionPolicy Bypass -Command:*)",
-      "Bash(tree:*)"
+      "Bash(tree:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "WebSearch",
+      "WebFetch(domain:platform.openai.com)",
+      "WebFetch(domain:www.helicone.ai)",
+      "WebFetch(domain:www.finout.io)",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "Bash(npx create-docusaurus@latest docusaurus classic --typescript --skip-install)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(bash:*)",
+      "Bash(chmod:*)"
     ]
   }
 }
